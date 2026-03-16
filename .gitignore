@@ -1,0 +1,36 @@
+# ── Secrets / Environment ──
+.env
+.env.local
+.env.production
+.env.*.local
+
+# ── Python ──
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# ── Node ──
+node_modules/
+
+# ── Next.js build ──
+.next/
+out/
+
+# ── Rendered media (large files) ──
+backend/media/
+
+# ── OS junk ──
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE ──
+.vscode/
+.idea/
+*.swp
+*.swo
+image*.png
+image copy*.png

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F9EDE7"/>
+      <stop offset="100%" stop-color="#F0E6DA"/>
+    </linearGradient>
+    <linearGradient id="book" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C47A5A"/>
+      <stop offset="100%" stop-color="#A85D3F"/>
+    </linearGradient>
+    <linearGradient id="play" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3E2117"/>
+      <stop offset="100%" stop-color="#6B3A2A"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D4A574"/>
+      <stop offset="100%" stop-color="#C47A5A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background circle -->
+  <circle cx="60" cy="60" r="56" fill="url(#bg)" stroke="#E8DDD4" stroke-width="2"/>
+
+  <!-- Open book - left page -->
+  <path d="M60 85 L60 42 Q45 38 28 42 L28 82 Q45 78 60 85Z" fill="url(#book)" opacity="0.85"/>
+  <!-- Open book - right page -->
+  <path d="M60 85 L60 42 Q75 38 92 42 L92 82 Q75 78 60 85Z" fill="url(#book)"/>
+
+  <!-- Book spine highlight -->
+  <line x1="60" y1="42" x2="60" y2="85" stroke="#3E2117" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Page lines - left -->
+  <line x1="36" y1="52" x2="54" y2="49" stroke="#FDF8F3" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="36" y1="59" x2="54" y2="56" stroke="#FDF8F3" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+  <line x1="36" y1="66" x2="54" y2="63" stroke="#FDF8F3" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+
+  <!-- Play triangle on right page -->
+  <path d="M70 52 L84 62 L70 72Z" fill="url(#play)" opacity="0.9"/>
+
+  <!-- Sparkle dots - top right -->
+  <circle cx="88" cy="30" r="3" fill="url(#spark)"/>
+  <circle cx="78" cy="24" r="2" fill="#D4A574" opacity="0.7"/>
+  <circle cx="95" cy="38" r="1.8" fill="#D4A574" opacity="0.5"/>
+
+  <!-- Sparkle dots - top left -->
+  <circle cx="32" cy="28" r="2.2" fill="url(#spark)" opacity="0.6"/>
+  <circle cx="24" cy="36" r="1.5" fill="#D4A574" opacity="0.4"/>
+</svg>

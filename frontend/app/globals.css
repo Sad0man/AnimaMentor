@@ -1,0 +1,319 @@
+@import "katex/dist/katex.min.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg:           #FCE8DC;
+    --bg-light:     #FEF3EB;
+    --card:         #FFFFFF;
+    --card-border:  #F0C4A8;
+    --accent:       #2BA5B0;
+    --accent-hover: #1E8F99;
+    --accent-light: #D4F0F2;
+    --gold:         #F5C542;
+    --gold-dark:    #9A7310;
+    --red:          #E85555;
+    --green:        #5CB85C;
+    --text:         #2D2D3A;
+    --text-muted:   #7A7A8A;
+    --text-on-accent: #FFFFFF;
+
+    /* legacy aliases for components that still reference old vars */
+    --brown:        #2BA5B0;
+    --brown-dark:   #2D2D3A;
+    --brown-mid:    #7A7A8A;
+    --brown-light:  #FBE8DA;
+    --cream:        #FCE8DC;
+    --cream-dark:   #F4D3BD;
+    --amber:        #2BA5B0;
+    --amber-light:  #D4F0F2;
+    --purple:       #2BA5B0;
+    --purple-dark:  #2D2D3A;
+    --purple-mid:   #7A7A8A;
+    --purple-light: #FBE8DA;
+    --border:       #F0C4A8;
+    --muted:        #7A7A8A;
+
+    /* glass/surface helpers for header and menus */
+    --glass-bg: rgba(255, 255, 255, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.7);
+    --glass-shadow: 0 4px 24px rgba(180, 120, 80, 0.1);
+    --menu-bg: rgba(255, 255, 255, 0.85);
+    --menu-border: rgba(255, 255, 255, 0.8);
+    --menu-divider: rgba(0, 0, 0, 0.06);
+    --surface-elevated: #FFFFFF;
+    --surface-soft: #FFF9F5;
+    --input-bg: #FFF9F5;
+    --code-input-bg: #1C1C1C;
+    --code-input-text: #E5E5E5;
+  }
+
+  :root[data-theme="dark"] {
+    --bg:           #0F172A;
+    --bg-light:     #111C33;
+    --card:         #162238;
+    --card-border:  #253551;
+    --accent:       #41C5CF;
+    --accent-hover: #66D7DF;
+    --accent-light: #163846;
+    --gold:         #E7BB4B;
+    --gold-dark:    #2C2209;
+    --red:          #F87171;
+    --green:        #4ADE80;
+    --text:         #E8EDF7;
+    --text-muted:   #C2CCE0;
+    --text-on-accent: #03141A;
+
+    --brown:        #41C5CF;
+    --brown-dark:   #E8EDF7;
+    --brown-mid:    #C2CCE0;
+    --brown-light:  #1A2A43;
+    --cream:        #0F172A;
+    --cream-dark:   #111C33;
+    --amber:        #41C5CF;
+    --amber-light:  #163846;
+    --purple:       #41C5CF;
+    --purple-dark:  #E8EDF7;
+    --purple-mid:   #C2CCE0;
+    --purple-light: #1A2A43;
+    --border:       #253551;
+    --muted:        #C2CCE0;
+
+    --glass-bg: rgba(15, 23, 42, 0.72);
+    --glass-border: rgba(148, 163, 184, 0.25);
+    --glass-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    --menu-bg: rgba(15, 23, 42, 0.88);
+    --menu-border: rgba(148, 163, 184, 0.24);
+    --menu-divider: rgba(148, 163, 184, 0.2);
+    --surface-elevated: #162238;
+    --surface-soft: #13213A;
+    --input-bg: #13213A;
+    --code-input-bg: #0E172B;
+    --code-input-text: #D6DEEB;
+  }
+
+  body {
+    font-family: var(--font-nunito), "Nunito", sans-serif;
+    background-color: var(--cream);
+    color: var(--text);
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+}
+
+@layer utilities {
+  .font-nunito {
+    font-family: var(--font-nunito), "Nunito", sans-serif;
+  }
+
+  /* ── Button press ─────────────────────────────────────────── */
+  .btn-press {
+    transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1),
+                opacity 0.12s ease,
+                box-shadow 0.12s ease;
+  }
+  .btn-press:hover {
+    opacity: 0.92;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px -2px rgba(74, 173, 181, 0.18);
+  }
+  .btn-press:active {
+    transform: scale(0.96) translateY(0);
+    box-shadow: none;
+  }
+
+  /* ── Card styles ──────────────────────────────────────────── */
+  .card-warm {
+    background: var(--card);
+    border: 2.5px solid var(--card-border);
+    border-radius: 1.25rem;
+    box-shadow: 0 6px 24px rgba(180, 120, 80, 0.13),
+                0 2px 6px rgba(0,0,0,0.04);
+  }
+
+  .card-shadow {
+    box-shadow: 0 4px 20px rgba(200, 150, 100, 0.12);
+  }
+
+  /* ── Gentle float for icons / empty states ────────────────── */
+  .micro-float {
+    animation: microFloat 3s ease-in-out infinite;
+  }
+  @keyframes microFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+  }
+
+  /* ── Glow pulse on accent buttons ─────────────────────────── */
+  .micro-glow {
+    position: relative;
+  }
+  .micro-glow::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: var(--accent);
+    opacity: 0;
+    z-index: -1;
+    filter: blur(10px);
+    transition: opacity 0.3s ease;
+  }
+  .micro-glow:hover::after {
+    opacity: 0.25;
+  }
+
+  /* ── Input focus ring ─────────────────────────────────────── */
+  .micro-focus {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .micro-focus:focus {
+    border-color: var(--accent) !important;
+    box-shadow: 0 0 0 3px rgba(74, 173, 181, 0.18);
+  }
+
+  /* ── Fade-in for dynamically appearing elements ───────────── */
+  .micro-fade-in {
+    animation: microFadeIn 0.4s ease-out both;
+  }
+  @keyframes microFadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Slide-up for step cards ──────────────────────────────── */
+  .micro-slide-up {
+    animation: microSlideUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  @keyframes microSlideUp {
+    from { opacity: 0; transform: translateY(16px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ── Pill / badge pop ─────────────────────────────────────── */
+  .micro-pop {
+    animation: microPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  @keyframes microPop {
+    from { opacity: 0; transform: scale(0.8); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  /* ── Logo entrance animations ────────────────────────────── */
+  .logo-spin {
+    animation: logoSpin 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+  @keyframes logoSpin {
+    from { opacity: 0; transform: rotate(-180deg) scale(0.4); }
+    to   { opacity: 1; transform: rotate(0deg) scale(1); }
+  }
+
+  .logo-text-shimmer {
+    animation: logoTextIn 0.6s ease-out 0.2s both;
+  }
+  @keyframes logoTextIn {
+    from { opacity: 0; transform: translateX(-12px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  .logo-subtitle-slide {
+    animation: logoSubIn 0.5s ease-out 0.4s both;
+  }
+  @keyframes logoSubIn {
+    from { opacity: 0; transform: translateX(-8px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  /* ── Shimmer loading placeholder ──────────────────────────── */
+  .micro-shimmer {
+    background: linear-gradient(90deg, var(--bg-light) 25%, var(--bg) 50%, var(--bg-light) 75%);
+    background-size: 200% 100%;
+    animation: microShimmer 1.5s ease-in-out infinite;
+  }
+  @keyframes microShimmer {
+    0%   { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* ── Light on/off animation for cards and buttons ────────── */
+  .light-card {
+    position: relative;
+    overflow: hidden;
+    animation: lightCardOnOff 3.4s ease-in-out infinite;
+  }
+
+  .light-card::before {
+    content: "";
+    position: absolute;
+    inset: -35%;
+    background: radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 55%);
+    opacity: 0.1;
+    pointer-events: none;
+    animation: lightSweep 3.4s ease-in-out infinite;
+  }
+
+  .light-button {
+    position: relative;
+    overflow: hidden;
+    animation: lightButtonOnOff 2.2s ease-in-out infinite;
+  }
+
+  .light-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(255, 255, 255, 0) 15%, rgba(255, 255, 255, 0.34) 45%, rgba(255, 255, 255, 0) 75%);
+    transform: translateX(-130%);
+    animation: lightLine 2.2s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes lightCardOnOff {
+    0%, 12%, 100% {
+      filter: brightness(0.97);
+      box-shadow: 0 6px 24px rgba(180, 120, 80, 0.13), 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+    22%, 36% {
+      filter: brightness(1.04);
+      box-shadow: 0 10px 28px rgba(57, 184, 196, 0.24), 0 3px 10px rgba(0, 0, 0, 0.06);
+    }
+    45%, 52% {
+      filter: brightness(0.95);
+      box-shadow: 0 6px 24px rgba(180, 120, 80, 0.1), 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+    62%, 76% {
+      filter: brightness(1.03);
+      box-shadow: 0 10px 26px rgba(57, 184, 196, 0.2), 0 3px 10px rgba(0, 0, 0, 0.06);
+    }
+  }
+
+  @keyframes lightSweep {
+    0%, 100% { transform: translateX(-35%) rotate(0deg); opacity: 0.08; }
+    35%      { transform: translateX(0%) rotate(1deg); opacity: 0.22; }
+    62%      { transform: translateX(12%) rotate(0deg); opacity: 0.1; }
+  }
+
+  @keyframes lightButtonOnOff {
+    0%, 100% { filter: brightness(0.98); box-shadow: 0 0 0 rgba(43, 165, 176, 0); }
+    25%      { filter: brightness(1.06); box-shadow: 0 0 0 2px rgba(43, 165, 176, 0.12), 0 0 14px rgba(43, 165, 176, 0.18); }
+    45%      { filter: brightness(0.96); box-shadow: 0 0 0 rgba(43, 165, 176, 0); }
+    72%      { filter: brightness(1.04); box-shadow: 0 0 0 1px rgba(43, 165, 176, 0.1), 0 0 11px rgba(43, 165, 176, 0.14); }
+  }
+
+  @keyframes lightLine {
+    0%, 35% { transform: translateX(-130%); opacity: 0; }
+    48%     { transform: translateX(35%); opacity: 1; }
+    62%, 100% { transform: translateX(150%); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .light-card,
+    .light-card::before,
+    .light-button,
+    .light-button::after {
+      animation: none !important;
+    }
+  }
+}
